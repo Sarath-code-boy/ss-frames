@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>SS Frames </title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+     <link rel="icon" href="ss square.png"
+        type="image/x-icon" sizes="48x48"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                   colors: {
+                        ivory: '#FAF8F5',
+                        charcoal: '#161619',
+                        charcoalLight: '#222227',
+                        gold: '#F97316',       // Vibrant Orange
+                        goldLight: '#FB923C',  // Light Orange (hover)
+                        goldDark: '#C2410C',   // Deep Orange (text/accents)
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1EBE57'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Realistic Frame Mouldings, Wall Colors & Glass Glare -->
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #040404;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Wall Backgrounds for Live Preview Studio */
+        .wall-white {
+            background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F4F4F6 75%, #EAEAEF 100%);
+        }
+        .wall-cream {
+            background: radial-gradient(circle at 50% 35%, #FDFBF7 0%, #EFECE4 75%, #E3DDD0 100%);
+        }
+        .wall-grey {
+            background: radial-gradient(circle at 50% 35%, #D8DBE2 0%, #BFC4CE 75%, #AAB0BC 100%);
+        }
+        .wall-charcoal {
+            background: radial-gradient(circle at 50% 35%, #2D2E35 0%, #1C1C21 75%, #121215 100%);
+        }
+
+        /* Realistic 3D Frame Outer Mouldings */
+        .frame-outer {
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow:
+                0 26px 48px -12px rgba(0, 0, 0, 0.5),
+                0 12px 22px -8px rgba(0, 0, 0, 0.32),
+                inset 0 2px 3px rgba(255, 255, 255, 0.22),
+                inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+        }
+
+        .frame-matte-black {
+            background: linear-gradient(145deg, #2D2D32 0%, #161619 52%, #0B0B0D 100%);
+            border: 2px solid #3A3A40;
+        }
+
+        .frame-golden-teak {
+            background:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 6px),
+                linear-gradient(135deg, #CA9250 0%, #A1672B 48%, #7A491A 100%);
+            border: 2px solid #DDA96A;
+        }
+
+        .frame-antique-gold {
+            background: linear-gradient(135deg, #F0D68A 0%, #C9A24D 35%, #8F6A1E 70%, #DFBF6A 100%);
+            border: 2px solid #F6E2A4;
+        }
+
+        .frame-pure-white {
+            background: linear-gradient(145deg, #FFFFFF 0%, #F4F3EF 55%, #E2E0DA 100%);
+            border: 2px solid #FFFFFF;
+        }
+
+        .frame-espresso-walnut {
+            background:
+                repeating-linear-gradient(135deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 3px, transparent 3px, transparent 9px),
+                linear-gradient(145deg, #573826 0%, #3A2215 55%, #24130A 100%);
+            border: 2px solid #6B4833;
+        }
+
+        /* Inner White Mat Board */
+        .frame-mat {
+            background-color: #FAF9F6;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.26);
+            transition: padding 0.3s ease;
+        }
+        .frame-mat-off {
+            padding: 0 !important;
+        }
+
+        /* Subtle Lamination / Acrylic Glass Reflection */
+        .glass-reflection {
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 255, 255, 0.05) 28%,
+                rgba(255, 255, 255, 0) 46%,
+                rgba(255, 255, 255, 0.03) 76%,
+                rgba(255, 255, 255, 0.12) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E5E0D8;
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #F97316; /* Changed from #C9A24D */
+            cursor: pointer;
+            border: 2px solid #161619;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Floating WhatsApp Soft Pulse */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+        .wa-pulse {
+            animation: softPulse 2.4s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-charcoal">
+
+    <!-- 1. TOP ANNOUNCEMENT BANNER (Dismissible) -->
+    <div id="promo-banner" class="bg-gold text-charcoal px-4 py-2.5 text-xs sm:text-sm font-semibold relative z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex-1 text-center leading-snug">
+                <span>&#128230;&#128666; <strong>Free Shipping All Over Tamil Nadu!</strong> | Just send your photo &amp; get your frame in hand &#128588;&#127995;</span>
+                <button onclick="orderWhatsApp('Hi SS Frame! I saw your Free Shipping All Over Tamil Nadu offer and would like to order a photo frame.')" class="underline font-extrabold hover:text-white transition-colors ml-2 whitespace-nowrap">
+                    Order Now &rarr;
+                </button>
+            </div>
+            <button onclick="dismissBanner()" aria-label="Dismiss announcement" class="p-1 rounded-full hover:bg-charcoal/15 transition-colors flex-shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- STICKY HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl border-2 border-gold flex items-center justify-center bg-charcoalLight group-hover:bg-gold transition-colors duration-300">
+                        <span class="font-serif font-bold text-lg text-gold group-hover:text-charcoal">SS</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-wide block leading-none">SS Frame</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold/90">Tamil Nadu Framing Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#how-it-works" class="hover:text-gold transition-colors">How It Works</a>
+                    <a href="#preview-studio" class="hover:text-gold transition-colors">Live Preview</a>
+                    <a href="#catalog" class="hover:text-gold transition-colors">Price List</a>
+                    <a href="#offers" class="hover:text-gold transition-colors">Special Offers</a>
+                    <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+                    <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+                </nav>
+
+                <!-- WhatsApp CTA + Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="orderWhatsApp('Hi SS Frame! I would like to order a custom photo frame.')" class="hidden sm:inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white text-sm font-bold px-4 py-2.5 rounded-full transition-all shadow-lg shadow-whatsapp/20">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.563-5.375-4.766-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.156.141.344.031.563-.109.219-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+                        <span>Order on WhatsApp</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoalLight border-t border-white/10 px-4 pt-2 pb-4 space-y-1.5">
+            <a href="#how-it-works" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">How It Works</a>
+            <a href="#preview-studio" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">Live Frame Preview</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">Size &amp; Price List</a>
+            <a href="#offers" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">Special Offers</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">Sample Gallery</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-gray-200 hover:bg-white/5 hover:text-gold">Contact &amp; Inquiry</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="bg-charcoal text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        Starting at Just ₹199 &bull; Free TN Shipping
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight tracking-tight">
+                        Welcome to <span class="text-gold italic">SS Frame</span>
+                    </h1>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Just send your photo, and we deliver your custom-crafted frame right to your hands &mdash; with <strong class="text-white">FREE shipping all over Tamil Nadu!</strong> &#128230;&#128666;
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#preview-studio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-charcoal font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-gold/25">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Preview Your Photo
+                        </a>
+                        <button onclick="orderWhatsApp('Hi SS Frame! I would like to send my photo and order a custom frame.')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-whatsapp/25">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.563-5.375-4.766-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.156.141.344.031.563-.109.219-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+                            Order on WhatsApp
+                        </button>
+                    </div>
+
+                    <!-- Quick Trust Badges -->
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <span class="text-lg block">&#128666;</span>
+                            <p class="text-xs font-bold text-gold mt-1">Free TN Shipping</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <span class="text-lg block">&#10024;</span>
+                            <p class="text-xs font-bold text-gold mt-1">HD Print &amp; Lamination</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <span class="text-lg block">&#128444;&#65039;</span>
+                            <p class="text-xs font-bold text-gold mt-1">Ready to Hang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase (100% Self-Contained SVG Framed Mockups) -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-charcoalLight/80 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                            <!-- Main Wedding Portrait Frame -->
+                            <div class="col-span-7">
+                                <div class="frame-outer frame-antique-gold p-3 sm:p-3.5 rounded-sm">
+                                    <div class="bg-ivory p-2.5 shadow-inner relative overflow-hidden">
+                                        <div id="hero-art-1" class="w-full h-56 sm:h-72 overflow-hidden"></div>
+                                        <div class="absolute inset-0 glass-reflection"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Side Stacked Frames -->
+                            <div class="col-span-5 space-y-4">
+                                <div class="frame-outer frame-matte-black p-2.5 rounded-sm">
+                                    <div class="bg-ivory p-2 shadow-inner relative overflow-hidden">
+                                        <div id="hero-art-2" class="w-full h-24 sm:h-32 overflow-hidden"></div>
+                                        <div class="absolute inset-0 glass-reflection"></div>
+                                    </div>
+                                </div>
+                                <div class="frame-outer frame-golden-teak p-2.5 rounded-sm">
+                                    <div class="bg-ivory p-2 shadow-inner relative overflow-hidden">
+                                        <div id="hero-art-3" class="w-full h-24 sm:h-32 overflow-hidden"></div>
+                                        <div class="absolute inset-0 glass-reflection"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Highlight Strip -->
+                        <div class="mt-5 flex items-center justify-between bg-charcoal/90 border border-gold/30 rounded-2xl px-4 py-3">
+                            <div>
+                                <p class="text-[11px] text-gold uppercase tracking-wider font-bold">Wedding Favorite</p>
+                                <p class="text-sm font-semibold text-white">20&times;30" Grand Frame &bull; Free TN Delivery</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xl font-serif font-bold text-gold">₹1,399</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS STRIP (3 Simple Steps) -->
+    <section id="how-it-works" class="bg-white border-b border-charcoal/10 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Simple 3-Step Process</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-charcoal mt-1">How SS Frame Works</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-ivory rounded-2xl p-6 border border-charcoal/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal text-gold font-serif font-bold text-xl flex items-center justify-center flex-shrink-0">1</div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-charcoal">Choose Size &amp; Style</h3>
+                        <p class="text-sm text-gray-600 mt-1">Pick from our 9 exact sizes (6&times;4" to 40&times;20") and preview your photo live in 5 frame finishes.</p>
+                    </div>
+                </div>
+                <div class="bg-ivory rounded-2xl p-6 border border-charcoal/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal text-gold font-serif font-bold text-xl flex items-center justify-center flex-shrink-0">2</div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-charcoal">Send Your Photo on WhatsApp</h3>
+                        <p class="text-sm text-gray-600 mt-1">Tap the WhatsApp order button and simply send your photo in chat—no complicated checkout needed.</p>
+                    </div>
+                </div>
+                <div class="bg-ivory rounded-2xl p-6 border border-charcoal/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal text-gold font-serif font-bold text-xl flex items-center justify-center flex-shrink-0">3</div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-charcoal">Receive Your Frame in Hand</h3>
+                        <p class="text-sm text-gray-600 mt-1">We print, laminate, frame, and safely pack your order with <strong>Free Delivery across Tamil Nadu</strong> &#128588;&#127995;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PHOTO UPLOAD & LIVE FRAME PREVIEW STUDIO -->
+    <section id="preview-studio" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Interactive Studio</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal mt-2">Live Photo Frame Preview</h2>
+            <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                Upload your own photo from your phone or PC, or test with our built-in samples. Watch the aspect ratio and price update live across all 9 SS Frame sizes!
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Wall Preview Stage (7 Cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                <div id="wall-stage" class="wall-cream rounded-3xl p-6 sm:p-12 min-h-[420px] sm:min-h-[530px] flex flex-col items-center justify-center relative overflow-hidden border border-charcoal/10 shadow-inner transition-all duration-500">
+                    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-white/15 via-transparent to-black/15"></div>
+
+                    <!-- Framed Photo Mockup -->
+                    <div id="live-frame" class="frame-outer frame-matte-black p-4 sm:p-5 rounded-sm relative z-10">
+                        <div id="live-mat" class="frame-mat p-4 sm:p-5 transition-all duration-300">
+                            <div id="photo-viewport" class="relative overflow-hidden bg-gray-200 transition-all duration-300" style="width: 220px; height: 330px;">
+                                <img id="preview-img" src="" alt="Live Frame Preview" class="w-full h-full object-cover transition-transform duration-200" style="transform: scale(1);">
+                                <div class="absolute inset-0 glass-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage Pill -->
+                    <div class="mt-6 relative z-10 bg-charcoal/90 backdrop-blur-sm text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow">
+                        <span id="stage-label">20&times;30" &bull; Matte Black &bull; Portrait</span>
+                    </div>
+                </div>
+
+                <!-- Upload Dropzone + 3 Built-In Sample Artworks -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-charcoal/10 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <label id="drop-zone" for="photo-upload" class="flex-1 flex items-center justify-center gap-3 border-2 border-dashed border-gold/70 hover:border-gold bg-ivory/70 hover:bg-ivory rounded-xl px-4 py-3.5 cursor-pointer transition-all">
+                            <svg class="w-6 h-6 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <div class="text-left">
+                                <span class="block text-sm font-bold text-charcoal">Upload Your Photo</span>
+                                <span class="block text-xs text-gray-500">From Mobile / PC (JPG, PNG)</span>
+                            </div>
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden">
+                        </label>
+
+                        <div class="flex items-center gap-2.5 justify-center sm:justify-end">
+                            <span class="text-xs font-bold text-gray-500 mr-1">Demos:</span>
+                            <button onclick="selectSample('wedding', this)" class="demo-btn ring-2 ring-gold rounded-lg px-2.5 py-1.5 text-xs font-bold bg-ivory text-charcoal hover:bg-gold/20 transition-all">Wedding</button>
+                            <button onclick="selectSample('family', this)" class="demo-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-ivory text-charcoal border border-gray-200 hover:bg-gold/20 transition-all">Family</button>
+                            <button onclick="selectSample('landscape', this)" class="demo-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-ivory text-charcoal border border-gray-200 hover:bg-gold/20 transition-all">Landscape</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Studio Controls & Live Summary (5 Cols) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-charcoal/10 shadow-lg space-y-5">
+                
+                <!-- 1. All 9 Sizes & Prices Selector -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-gray-500">1. Choose Size (9 Exact Sizes)</label>
+                        <span class="text-[11px] font-bold text-whatsappDark">Free TN Shipping</span>
+                    </div>
+                    <div id="studio-size-grid" class="grid grid-cols-3 gap-2">
+                        <!-- Rendered dynamically from exact 9-item list -->
+                    </div>
+                </div>
+
+                <!-- 2. 5 Realistic Frame Styles -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-gray-500">2. Frame Style</label>
+                        <span id="style-name-display" class="text-xs font-bold text-charcoal">Matte Black</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2">
+                        <button onclick="setFrameStyle('frame-matte-black', 'Matte Black', this)" class="style-btn ring-2 ring-gold ring-offset-1 rounded-xl p-1.5 flex flex-col items-center gap-1 transition-all">
+                            <span class="w-8 h-8 rounded-full bg-[#18181B] border border-gray-400 shadow-inner"></span>
+                            <span class="text-[10px] font-semibold text-gray-700 leading-tight text-center">Black</span>
+                        </button>
+                        <button onclick="setFrameStyle('frame-golden-teak', 'Golden Teak Wood', this)" class="style-btn rounded-xl p-1.5 flex flex-col items-center gap-1 hover:bg-ivory transition-all">
+                            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#CA9250] to-[#7A491A] border border-amber-700 shadow-inner"></span>
+                            <span class="text-[10px] font-semibold text-gray-700 leading-tight text-center">Teak</span>
+                        </button>
+                        <button onclick="setFrameStyle('frame-antique-gold', 'Antique Gold', this)" class="style-btn rounded-xl p-1.5 flex flex-col items-center gap-1 hover:bg-ivory transition-all">
+                            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F0D68A] via-[#C9A24D] to-[#8F6A1E] border border-yellow-600 shadow-inner"></span>
+                            <span class="text-[10px] font-semibold text-gray-700 leading-tight text-center">Gold</span>
+                        </button>
+                        <button onclick="setFrameStyle('frame-pure-white', 'Pure White', this)" class="style-btn rounded-xl p-1.5 flex flex-col items-center gap-1 hover:bg-ivory transition-all">
+                            <span class="w-8 h-8 rounded-full bg-[#FFFFFF] border border-gray-300 shadow-inner"></span>
+                            <span class="text-[10px] font-semibold text-gray-700 leading-tight text-center">White</span>
+                        </button>
+                        <button onclick="setFrameStyle('frame-espresso-walnut', 'Espresso Walnut', this)" class="style-btn rounded-xl p-1.5 flex flex-col items-center gap-1 hover:bg-ivory transition-all">
+                            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#573826] to-[#24130A] border border-amber-950 shadow-inner"></span>
+                            <span class="text-[10px] font-semibold text-gray-700 leading-tight text-center">Walnut</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Orientation & Mat Board -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">3. Orientation</label>
+                        <div class="grid grid-cols-2 bg-ivory p-1 rounded-xl border border-gray-200">
+                            <button id="orient-portrait" onclick="setOrientation('Portrait')" class="py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all">Portrait</button>
+                            <button id="orient-landscape" onclick="setOrientation('Landscape')" class="py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all">Landscape</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">4. White Mat</label>
+                        <div class="grid grid-cols-2 bg-ivory p-1 rounded-xl border border-gray-200">
+                            <button id="mat-on" onclick="setMatBoard(true)" class="py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all">With Mat</button>
+                            <button id="mat-off" onclick="setMatBoard(false)" class="py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all">No Mat</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Wall Color Switcher (4 Colors) & Zoom Slider -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">5. Wall Color</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setWall('wall-white', this)" class="wall-btn rounded-lg py-1.5 text-[11px] font-bold bg-white text-charcoal border border-gray-300">White</button>
+                            <button onclick="setWall('wall-cream', this)" class="wall-btn ring-2 ring-gold rounded-lg py-1.5 text-[11px] font-bold bg-[#F3EFE6] text-charcoal border border-gray-300">Cream</button>
+                            <button onclick="setWall('wall-grey', this)" class="wall-btn rounded-lg py-1.5 text-[11px] font-bold bg-[#C9CDD6] text-charcoal border border-gray-400">Grey</button>
+                            <button onclick="setWall('wall-charcoal', this)" class="wall-btn rounded-lg py-1.5 text-[11px] font-bold bg-[#222227] text-white border border-gray-700">Charcoal</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+                            <span>6. Photo Zoom</span>
+                            <span id="zoom-val" class="text-charcoal">100%</span>
+                        </div>
+                        <input type="range" id="zoom-slider" min="100" max="150" value="100" oninput="setZoom(this.value)" class="w-full">
+                    </div>
+                </div>
+
+                <!-- Live Summary & Send Photo on WhatsApp Button -->
+                <div class="bg-charcoal text-white rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-gold font-bold">Your SS Frame Order</p>
+                            <p id="summary-specs" class="text-xs sm:text-sm font-medium text-gray-200 mt-0.5">20&times;30" &bull; Matte Black &bull; Portrait &bull; With Mat</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-whatsapp font-bold block uppercase">Free TN Shipping</span>
+                            <span id="summary-price" class="text-2xl font-serif font-bold text-gold">₹1,399</span>
+                        </div>
+                    </div>
+                    <button onclick="orderCustomFrame()" class="w-full flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsappDark text-white font-bold py-3.5 px-5 rounded-xl transition-all shadow-lg shadow-whatsapp/25 text-sm">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.563-5.375-4.766-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.156.141.344.031.563-.109.219-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+                        Send Photo &amp; Order on WhatsApp
+                    </button>
+                    <p class="text-[11px] text-center text-gray-400">
+                        WhatsApp will open with your frame details—just attach your photo in the chat!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. EXACT 9-ITEM SIZE & PRICE LIST CATALOG -->
+    <section id="catalog" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F2EFE9] border-y border-charcoal/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Transparent Tamil Nadu Pricing</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal mt-2">SS Frame Size &amp; Price List</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    All 9 sizes include HD photo print, protective lamination, sturdy frame moulding, ready-to-hang hook, and <strong>Free Shipping All Over Tamil Nadu</strong> &#128230;&#128666;
+                </p>
+            </div>
+
+            <!-- 9-Item Catalog Grid -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SPECIAL OFFERS SECTION -->
+    <section id="offers" class="bg-charcoal py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Best Value Deals</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">SS Frame Special Offers</h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">Handcrafted quality with Free Shipping across Chennai, Coimbatore, Madurai, Trichy, Salem &amp; all Tamil Nadu districts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Offer 1: 20x30 Wedding Special -->
+                <div class="bg-charcoalLight border border-gold/50 rounded-3xl p-7 sm:p-9 relative overflow-hidden flex flex-col justify-between hover:border-gold transition-all">
+                    <div class="absolute top-5 right-5 bg-gold text-charcoal text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
+                        Best Seller
+                    </div>
+                    <div>
+                        <span class="text-gold text-xs font-bold uppercase tracking-widest">Wedding Favorite</span>
+                        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-2">20&times;30" Wedding Special</h3>
+                        <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                            Our #1 most ordered size for wedding portraits, reception photos, and family centerpieces. Vivid HD print with protective lamination and premium moulding.
+                        </p>
+                        <ul class="mt-5 space-y-2 text-sm text-gray-300">
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Free Shipping All Over Tamil Nadu &#128230;&#128666;</li>
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Choice of 5 Frame Finishes</li>
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Heavy-Duty Back Hook Included</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-whatsapp font-bold block uppercase">Free TN Delivery</span>
+                            <span class="text-3xl font-serif font-bold text-gold">₹1,399</span>
+                        </div>
+                        <button onclick="orderWhatsApp('Hi SS Frame! I want to order the 20x30 Inch Wedding Special Frame for ₹1,399 (Free TN Shipping).')" class="bg-whatsapp hover:bg-whatsappDark text-white font-bold px-6 py-3 rounded-full text-sm transition-all shadow-lg">
+                            Order on WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Offer 2: 40x20 Panoramic Deal -->
+                <div class="bg-charcoalLight border border-white/15 rounded-3xl p-7 sm:p-9 relative overflow-hidden flex flex-col justify-between hover:border-gold/60 transition-all">
+                    <div class="absolute top-5 right-5 bg-white/10 text-gold border border-gold/40 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
+                        Panoramic Deal
+                    </div>
+                    <div>
+                        <span class="text-gold text-xs font-bold uppercase tracking-widest">Wide Wall Statement</span>
+                        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-2">40&times;20" Panoramic Special</h3>
+                        <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                            Make a grand impression above your sofa or bed! Our extra-wide 40&times;20" panoramic frame is perfect for group wedding shots, scenic landscapes, and multi-photo collages.
+                        </p>
+                        <ul class="mt-5 space-y-2 text-sm text-gray-300">
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Free Shipping All Over Tamil Nadu &#128230;&#128666;</li>
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Ultra-Wide 40&times;20 Inch Format</li>
+                            <li class="flex items-center gap-2"><span class="text-gold">&#10003;</span> Multi-Layer Safe Packaging</li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-whatsapp font-bold block uppercase">Free TN Delivery</span>
+                            <span class="text-3xl font-serif font-bold text-gold">₹1,299</span>
+                        </div>
+                        <button onclick="orderWhatsApp('Hi SS Frame! I want to order the 40x20 Inch Panoramic Special Offer Frame for ₹1,299 (Free TN Shipping).')" class="bg-gold hover:bg-goldLight text-charcoal font-bold px-6 py-3 rounded-full text-sm transition-all">
+                            Order on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SAMPLE WORK GALLERY (Self-Contained Visuals + Lightbox Modal) -->
+    <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Our Craftsmanship</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal mt-2">Sample Work Gallery</h2>
+            </div>
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterGallery('all', this)" class="filter-btn bg-charcoal text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-all">All</button>
+                <button onclick="filterGallery('wedding', this)" class="filter-btn bg-white text-gray-700 hover:bg-gold/20 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-charcoal/10 transition-all">Wedding</button>
+                <button onclick="filterGallery('family', this)" class="filter-btn bg-white text-gray-700 hover:bg-gold/20 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-charcoal/10 transition-all">Family</button>
+                <button onclick="filterGallery('portraits', this)" class="filter-btn bg-white text-gray-700 hover:bg-gold/20 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-charcoal/10 transition-all">Portraits</button>
+                <button onclick="filterGallery('panoramic', this)" class="filter-btn bg-white text-gray-700 hover:bg-gold/20 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-charcoal/10 transition-all">Panoramic</button>
+            </div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <!-- 8. CONTACT & TAMIL NADU ORDER INQUIRY SECTION -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F2EFE9] border-t border-charcoal/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left: Info & Shop Hours -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Direct WhatsApp Support</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal mt-2">Serving All Over Tamil Nadu</h2>
+                    <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                        You just send your photo, and your custom frame arrives safely in your hands &#128588;&#127995;. Free shipping to every city and town across Tamil Nadu.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-charcoal/10 shadow-sm space-y-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-goldDark flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal text-sm">Delivery Coverage</h4>
+                            <p class="text-gray-600 text-sm mt-0.5">Free Shipping All Over Tamil Nadu (Namakkal,Chennai, Coimbatore, Madurai, Trichy, Salem, Tirunelveli, Erode, Vellore &amp; all districts).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-goldDark flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal text-sm">Shop &amp; WhatsApp Hours</h4>
+                            <p class="text-gray-600 text-sm mt-0.5">Monday &ndash; Saturday: 9:30 AM &ndash; 9:00 PM<br>Sunday: 10:00 AM &ndash; 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 text-goldDark flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal text-sm">WhatsApp Order Desk</h4>
+                            <p class="text-gray-600 text-sm mt-0.5">+91 9025004557</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Quick WhatsApp Message Builder Form -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-lg">
+                <h3 class="text-2xl font-serif font-bold text-charcoal">Quick WhatsApp Order Inquiry</h3>
+                <p class="text-gray-500 text-sm mt-1">Fill in your details below and we will open WhatsApp with your ready-to-send order message.</p>
+
+                <form onsubmit="submitInquiry(event)" class="mt-6 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="inq-name" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Your Name *</label>
+                            <input type="text" id="inq-name" required placeholder="e.g., Karthik" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-ivory/40">
+                        </div>
+                        <div>
+                            <label for="inq-city" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">City in Tamil Nadu *</label>
+                            <input type="text" id="inq-city" required placeholder="e.g., Chennai, Madurai, Coimbatore" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-ivory/40">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="inq-size" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Preferred Frame Size</label>
+                        <select id="inq-size" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-ivory/40">
+                            <!-- Populated dynamically with all 9 exact sizes -->
+                        </select>
+                    </div>
+                    <div>
+                        <label for="inq-message" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Message (Optional)</label>
+                        <textarea id="inq-message" rows="3" placeholder="Mention frame color preference, quantity, or any special instructions..." class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-ivory/40"></textarea>
+                    </div>
+                    <button type="submit" class="w-full flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.563-5.375-4.766-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.156.141.344.031.563-.109.219-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+                        Send Order Inquiry on WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal text-gray-400 border-t border-white/10 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg border border-gold flex items-center justify-center">
+                        <span class="font-serif font-bold text-gold">SS</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white block leading-none">SS Frame</span>
+                        <span class="text-xs text-gray-400">Free Shipping All Over Tamil Nadu &#128230;&#128666;</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#preview-studio" class="hover:text-gold transition-colors">Live Preview</a>
+                    <a href="#catalog" class="hover:text-gold transition-colors">Price List</a>
+                    <a href="#offers" class="hover:text-gold transition-colors">Special Offers</a>
+                    <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+                    <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+                <p>&copy; <span id="current-year"></span> SS Frame. All rights reserved.</p>
+                <p>Just send your photo &amp; get your frame in hand &#128588;&#127995;</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP QUICK-CHAT BUTTON -->
+    <button onclick="orderWhatsApp('Hi SS Frame! I visited your website and want to order a custom photo frame.')" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 bg-whatsapp hover:bg-whatsappDark text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105 wa-pulse">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.563-5.375-4.766-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.297-.313.641-.391.859-.391.219 0 .438.016.625.016.203 0 .469-.078.734.563.281.656.938 2.281 1.016 2.453.078.156.141.344.031.563-.109.219-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.219.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.906.906 2.234 1.063.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
+        <span class="hidden sm:inline font-bold text-sm">Order on WhatsApp</span>
+    </button>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-charcoal/80 text-white flex items-center justify-center hover:bg-charcoal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="bg-[#EFECE4] p-6 sm:p-8 flex items-center justify-center">
+                <div id="modal-frame" class="frame-outer frame-matte-black p-3 rounded-sm max-w-md w-full">
+                    <div class="bg-ivory p-2.5 shadow-inner relative">
+                        <img id="modal-img" src="" alt="Sample Frame" class="w-full max-h-80 object-cover">
+                        <div class="absolute inset-0 glass-reflection"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-goldDark"></span>
+                    <h3 id="modal-title" class="text-xl font-serif font-bold text-charcoal mt-0.5"></h3>
+                    <p id="modal-desc" class="text-sm text-gray-600 mt-1"></p>
+                </div>
+                <button id="modal-order-btn" class="bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-all">
+                    Order Similar on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /**
+         * =====================================================================
+         * OWNER CONFIGURATION: Replace with your WhatsApp number (with 91, no +)
+         * =====================================================================
+         */
+        const WHATSAPP_NUMBER = "919025004557";
+
+        /**
+         * Open WhatsApp with a pre-filled message
+         */
+        function orderWhatsApp(message) {
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function dismissBanner() {
+            const banner = document.getElementById('promo-banner');
+            if (banner) banner.style.display = 'none';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        /**
+         * =====================================================================
+         * SELF-CONTAINED SVG ARTWORK GENERATOR (Zero Broken External Images)
+         * =====================================================================
+         */
+        function createArtworkDataURI(type) {
+            const svgs = {
+                wedding: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+                    <defs>
+                        <linearGradient id="bgW" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#3B1D2A"/>
+                            <stop offset="50%" stop-color="#6E2E3E"/>
+                            <stop offset="100%" stop-color="#C9A24D"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="800" fill="url(#bgW)"/>
+                    <circle cx="300" cy="250" r="140" fill="#F6E2A4" opacity="0.22"/>
+                    <circle cx="300" cy="250" r="95" fill="#F6E2A4" opacity="0.28"/>
+                    <path d="M180 650 Q300 420 420 650 Z" fill="#1E1418" opacity="0.72"/>
+                    <circle cx="265" cy="390" r="38" fill="#1E1418" opacity="0.78"/>
+                    <circle cx="335" cy="405" r="34" fill="#1E1418" opacity="0.78"/>
+                    <path d="M220 510 Q300 465 380 510 L405 710 L195 710 Z" fill="#1E1418" opacity="0.82"/>
+                    <text x="300" y="750" text-anchor="middle" fill="#F6E2A4" font-family="Georgia,serif" font-size="26" letter-spacing="4">WEDDING MEMORIES</text>
+                </svg>`,
+
+                family: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+                    <defs>
+                        <linearGradient id="bgF" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F6D5A8"/>
+                            <stop offset="55%" stop-color="#D98B5F"/>
+                            <stop offset="100%" stop-color="#4A3038"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="750" fill="url(#bgF)"/>
+                    <circle cx="440" cy="180" r="70" fill="#FFF4D6" opacity="0.7"/>
+                    <path d="M0 540 Q180 470 340 530 T600 500 L600 750 L0 750 Z" fill="#2B1E24" opacity="0.65"/>
+                    <circle cx="215" cy="420" r="32" fill="#23181D"/>
+                    <circle cx="385" cy="430" r="30" fill="#23181D"/>
+                    <circle cx="300" cy="475" r="24" fill="#23181D"/>
+                    <rect x="180" y="460" width="70" height="170" rx="30" fill="#23181D"/>
+                    <rect x="352" y="468" width="66" height="162" rx="28" fill="#23181D"/>
+                    <rect x="275" y="505" width="50" height="125" rx="22" fill="#23181D"/>
+                    <text x="300" y="695" text-anchor="middle" fill="#FAF8F5" font-family="Georgia,serif" font-size="24" letter-spacing="4">FAMILY FOREVER</text>
+                </svg>`,
+
+                landscape: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+                    <defs>
+                        <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1E354D"/>
+                            <stop offset="50%" stop-color="#587C91"/>
+                            <stop offset="100%" stop-color="#E5B97E"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="900" height="500" fill="url(#skyL)"/>
+                    <circle cx="670" cy="145" r="55" fill="#FFF3D1" opacity="0.85"/>
+                    <path d="M0 360 L190 205 L360 320 L540 165 L740 315 L900 225 L900 500 L0 500 Z" fill="#2B3E4C"/>
+                    <path d="M0 410 L260 290 L470 390 L680 265 L900 375 L900 500 L0 500 Z" fill="#18242E"/>
+                    <text x="450" y="465" text-anchor="middle" fill="#F0D68A" font-family="Georgia,serif" font-size="24" letter-spacing="6">PANORAMIC HORIZON</text>
+                </svg>`,
+
+                portrait: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+                    <defs>
+                        <linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1F242D"/>
+                            <stop offset="100%" stop-color="#3E4654"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="800" fill="url(#bgP)"/>
+                    <circle cx="300" cy="300" r="170" fill="#C9A24D" opacity="0.16"/>
+                    <circle cx="300" cy="295" r="78" fill="#E3C37A" opacity="0.85"/>
+                    <path d="M165 640 Q300 450 435 640 Z" fill="#C9A24D" opacity="0.75"/>
+                    <text x="300" y="730" text-anchor="middle" fill="#FAF8F5" font-family="Georgia,serif" font-size="24" letter-spacing="5">CLASSIC PORTRAIT</text>
+                </svg>`
+            };
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgs[type] || svgs.wedding);
+        }
+
+        const sampleURIs = {
+            wedding: createArtworkDataURI('wedding'),
+            family: createArtworkDataURI('family'),
+            landscape: createArtworkDataURI('landscape'),
+            portrait: createArtworkDataURI('portrait')
+        };
+
+        /**
+         * =====================================================================
+         * EXACT 9-ITEM SS FRAME SIZE & PRICE LIST
+         * =====================================================================
+         */
+        const SS_FRAME_SIZES = [
+            { id: '6x4',   label: '6×4"',   w: 6,  h: 4,  price: 199,  tag: 'Tabletop / Gift',            badge: '' },
+            { id: '6x8',   label: '6×8"',   w: 6,  h: 8,  price: 249,  tag: 'Desk / Mini Wall',           badge: '' },
+            { id: '12x8',  label: '12×8"',  w: 12, h: 8,  price: 399,  tag: 'Standard Portrait',          badge: '' },
+            { id: '12x18', label: '12×18"', w: 12, h: 18, price: 499,  tag: 'Popular Wall Size',          badge: 'Popular' },
+            { id: '12x24', label: '12×24"', w: 12, h: 24, price: 799,  tag: 'Tall Portrait',              badge: '' },
+            { id: '20x16', label: '20×16"', w: 20, h: 16, price: 999,  tag: 'Large Feature',              badge: '' },
+            { id: '20x30', label: '20×30"', w: 20, h: 30, price: 1399, tag: 'Best Seller / Wedding Favorite', badge: 'Best Seller' },
+            { id: '24x36', label: '24×36"', w: 24, h: 36, price: 1799, tag: 'Grand Statement Frame',      badge: '' },
+            { id: '40x20', label: '40×20"', w: 40, h: 20, price: 1299, tag: 'Panoramic Special Offer',    badge: 'Special Offer' }
+        ];
+
+        /**
+         * =====================================================================
+         * LIVE FRAME PREVIEW STUDIO STATE & LOGIC
+         * =====================================================================
+         */
+        const studioState = {
+            sizeObj: SS_FRAME_SIZES[6], // Default: 20x30" (₹1,399)
+            styleClass: 'frame-matte-black',
+            styleName: 'Matte Black',
+            orientation: 'Portrait',
+            matBoard: true,
+            zoom: 100
+        };
+
+        function updateStudioUI() {
+            const frameEl = document.getElementById('live-frame');
+            const matEl = document.getElementById('live-mat');
+            const viewport = document.getElementById('photo-viewport');
+            const stageLabel = document.getElementById('stage-label');
+            const summarySpecs = document.getElementById('summary-specs');
+            const summaryPrice = document.getElementById('summary-price');
+            const styleDisplay = document.getElementById('style-name-display');
+
+            // Update Frame Moulding
+            frameEl.className = `frame-outer ${studioState.styleClass} p-4 sm:p-5 rounded-sm relative z-10`;
+            styleDisplay.textContent = studioState.styleName;
+
+            // Update Mat Board
+            if (studioState.matBoard) {
+                matEl.classList.remove('frame-mat-off');
+            } else {
+                matEl.classList.add('frame-mat-off');
+            }
+
+            // Dynamically calculate aspect ratio for the selected size & orientation
+            const minSide = Math.min(studioState.sizeObj.w, studioState.sizeObj.h);
+            const maxSide = Math.max(studioState.sizeObj.w, studioState.sizeObj.h);
+            const ratio = maxSide / minSide;
+
+            let pxW, pxH;
+            if (studioState.orientation === 'Portrait') {
+                pxH = 310;
+                pxW = Math.max(150, Math.round(pxH / ratio));
+            } else {
+                pxW = 330;
+                pxH = Math.max(150, Math.round(pxW / ratio));
+            }
+
+            viewport.style.width = `${pxW}px`;
+            viewport.style.height = `${pxH}px`;
+
+            // Update Stage & Summary Text
+            const matText = studioState.matBoard ? 'With Mat' : 'No Mat';
+            stageLabel.textContent = `${studioState.sizeObj.label} • ${studioState.styleName} • ${studioState.orientation}`;
+            summarySpecs.textContent = `${studioState.sizeObj.label} • ${studioState.styleName} • ${studioState.orientation} • ${matText}`;
+            summaryPrice.textContent = `₹${studioState.sizeObj.price.toLocaleString('en-IN')}`;
+        }
+
+        function renderStudioSizeButtons() {
+            const grid = document.getElementById('studio-size-grid');
+            grid.innerHTML = SS_FRAME_SIZES.map((item, idx) => {
+                const isActive = item.id === studioState.sizeObj.id;
+                return `
+                    <button onclick="selectStudioSize(${idx})" class="studio-size-btn rounded-xl py-2 px-2 text-left transition-all relative ${isActive ? 'border-2 border-gold bg-gold/15' : 'border border-gray-200 hover:border-gold bg-white'}">
+                        <span class="block text-xs font-bold text-charcoal">${item.label}</span>
+                        <span class="block text-xs font-semibold ${isActive ? 'text-goldDark' : 'text-gray-500'}">₹${item.price.toLocaleString('en-IN')}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectStudioSize(index) {
+            studioState.sizeObj = SS_FRAME_SIZES[index];
+            // Auto-switch to Landscape for 40x20 Panoramic
+            if (studioState.sizeObj.id === '40x20') {
+                setOrientation('Landscape');
+            }
+            renderStudioSizeButtons();
+            updateStudioUI();
+        }
+
+        function setFrameStyle(styleClass, styleName, btn) {
+            studioState.styleClass = styleClass;
+            studioState.styleName = styleName;
+            document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('ring-2', 'ring-gold', 'ring-offset-1'));
+            btn.classList.add('ring-2', 'ring-gold', 'ring-offset-1');
+            updateStudioUI();
+        }
+
+        function setOrientation(orient) {
+            studioState.orientation = orient;
+            const pBtn = document.getElementById('orient-portrait');
+            const lBtn = document.getElementById('orient-landscape');
+            if (orient === 'Portrait') {
+                pBtn.className = 'py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all';
+                lBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+            } else {
+                lBtn.className = 'py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all';
+                pBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+            }
+            updateStudioUI();
+        }
+
+        function setMatBoard(enabled) {
+            studioState.matBoard = enabled;
+            const onBtn = document.getElementById('mat-on');
+            const offBtn = document.getElementById('mat-off');
+            if (enabled) {
+                onBtn.className = 'py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all';
+                offBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+            } else {
+                offBtn.className = 'py-1.5 text-xs font-bold rounded-lg bg-charcoal text-white shadow-sm transition-all';
+                onBtn.className = 'py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+            }
+            updateStudioUI();
+        }
+
+        function setWall(wallClass, btn) {
+            const stage = document.getElementById('wall-stage');
+            stage.classList.remove('wall-white', 'wall-cream', 'wall-grey', 'wall-charcoal');
+            stage.classList.add(wallClass);
+            document.querySelectorAll('.wall-btn').forEach(b => b.classList.remove('ring-2', 'ring-gold'));
+            btn.classList.add('ring-2', 'ring-gold');
+        }
+
+        function setZoom(val) {
+            studioState.zoom = val;
+            document.getElementById('zoom-val').textContent = `${val}%`;
+            document.getElementById('preview-img').style.transform = `scale(${val / 100})`;
+        }
+
+        function selectSample(key, btn) {
+            document.getElementById('preview-img').src = sampleURIs[key];
+            if (btn) {
+                document.querySelectorAll('.demo-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-gold', 'font-bold');
+                    b.classList.add('border', 'border-gray-200', 'font-semibold');
+                });
+                btn.classList.remove('border', 'border-gray-200', 'font-semibold');
+                btn.classList.add('ring-2', 'ring-gold', 'font-bold');
+            }
+            if (key === 'landscape') {
+                setOrientation('Landscape');
+            } else {
+                setOrientation('Portrait');
+            }
+        }
+
+        // Photo Upload & Drag-and-Drop
+        const fileInput = document.getElementById('photo-upload');
+        const dropZone = document.getElementById('drop-zone');
+
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview-img').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-gold', 'bg-gold/10');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-gold', 'bg-gold/10');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+        });
+
+        function orderCustomFrame() {
+            const matText = studioState.matBoard ? 'Yes (White Mat Board)' : 'No Mat Board';
+            const msg = `Hi SS Frame! I would like to order a Custom Photo Frame:\n\n` +
+                        `• Size: ${studioState.sizeObj.label}\n` +
+                        `• Price: ₹${studioState.sizeObj.price.toLocaleString('en-IN')} (Free TN Shipping)\n` +
+                        `• Frame Style: ${studioState.styleName}\n` +
+                        `• Orientation: ${studioState.orientation}\n` +
+                        `• Mat Board: ${matText}\n\n` +
+                        `I am attaching my photo right below in this chat!`;
+            orderWhatsApp(msg);
+        }
+
+        /**
+         * =====================================================================
+         * RENDER 9-ITEM PRICING CATALOG & INQUIRY DROPDOWN
+         * =====================================================================
+         */
+        function orderCatalogItem(index) {
+            const item = SS_FRAME_SIZES[index];
+            if (!item) return;
+
+            const msg = `Hi SS Frame! I would like to order a Photo Frame:\n\n` +
+                        `• Size: ${item.label}\n` +
+                        `• Type: ${item.tag}\n` +
+                        `• Price: ₹${item.price.toLocaleString('en-IN')} (Free TN Shipping)\n\n` +
+                        `I am sending my photo right now!`;
+            orderWhatsApp(msg);
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = SS_FRAME_SIZES.map((item, idx) => `
+                <div class="bg-white rounded-2xl p-6 border ${item.badge ? 'border-gold ring-1 ring-gold/40' : 'border-charcoal/10'} shadow-sm hover:shadow-xl transition-all flex flex-col justify-between relative">
+                    ${item.badge ? `<span class="absolute top-4 right-4 bg-charcoal text-gold text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">${item.badge}</span>` : ''}
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-charcoal">${item.label}</h3>
+                        <p class="text-sm font-semibold text-goldDark mt-1">${item.tag}</p>
+                        <div class="inline-flex items-center gap-1.5 mt-3 bg-whatsapp/10 text-whatsappDark text-xs font-bold px-2.5 py-1 rounded-full">
+                            <span>&#128666;</span> Free TN Shipping
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-gray-400 block">Total Price</span>
+                            <span class="text-2xl font-serif font-bold text-charcoal">₹${item.price.toLocaleString('en-IN')}</span>
+                        </div>
+                        <button onclick="orderCatalogItem(${idx})" class="py-2.5 px-4 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white text-xs font-bold transition-colors shadow-sm">
+                            Order on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate Inquiry Form Dropdown
+            const select = document.getElementById('inq-size');
+            select.innerHTML = SS_FRAME_SIZES.map(item =>
+                `<option value='${item.label} — ₹${item.price.toLocaleString('en-IN')} (${item.tag})'>${item.label} — ₹${item.price.toLocaleString('en-IN')} (${item.tag})</option>`
+            ).join('');
+            select.selectedIndex = 6; // Default 20x30
+        }
+
+        /**
+         * =====================================================================
+         * SAMPLE WORK GALLERY (Self-Contained Visuals + Lightbox)
+         * =====================================================================
+         */
+        const galleryItems = [
+            { id: 1, category: 'wedding',   label: 'Wedding',   title: '20×30" Wedding Portrait (₹1,399)',   desc: 'Antique Gold moulding with crisp white mat board and HD lamination.', frameClass: 'frame-antique-gold',    img: 'gokul 4.jpeg' },
+            { id: 2, category: 'family',    label: 'Family',    title: '12×18" Family Wall Frame (₹499)',    desc: 'Golden Teak Wood finish for warm living room memories.',              frameClass: 'frame-golden-teak',     img: 'Maha Papa.jpg'},
+            { id: 3, category: 'panoramic', label: 'Panoramic', title: '40×20" Panoramic Special (₹1,299)',  desc: 'Extra-wide Matte Black statement frame for above-sofa walls.',        frameClass: 'frame-matte-black',     img: 'Nithish.jpg'},
+            { id: 4, category: 'portraits', label: 'Portraits', title: '12×8" Classic Portrait (₹399)',      desc: 'Pure White gallery border that makes portrait tones stand out.',      frameClass: 'frame-pure-white',      img: 'kl.jpeg' },
+            { id: 5, category: 'wedding',   label: 'Wedding',   title: '24×36" Grand Reception Frame (₹1,799)', desc: 'Espresso Walnut moulding for luxury reception hall displays.',     frameClass: 'frame-espresso-walnut', img: 'yuva.jpeg' },
+            { id: 6, category: 'family',    label: 'Family',    title: '6×8" Tabletop Gift Frame (₹249)',    desc: 'Compact desk & gift frame with Free Shipping all over Tamil Nadu.',   frameClass: 'frame-matte-black',     img: 'varshini.jpg' }
+        ];
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            const list = filter === 'all' ? galleryItems : galleryItems.filter(i => i.category === filter);
+
+            grid.innerHTML = list.map(item => `
+                <div onclick="openLightbox(${item.id})" class="group cursor-pointer bg-white rounded-2xl p-5 border border-charcoal/10 shadow-sm hover:shadow-xl transition-all">
+                    <div class="bg-[#EFECE4] rounded-xl p-5 flex items-center justify-center overflow-hidden">
+                        <div class="frame-outer ${item.frameClass} p-2.5 rounded-sm w-full transition-transform duration-300 group-hover:scale-[1.03]">
+                            <div class="bg-ivory p-2 shadow-inner relative overflow-hidden">
+                                <img src="${item.img}" alt="${item.title}" class="w-full h-80 object-cover">
+                                <div class="absolute inset-0 glass-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-goldDark">${item.label}</span>
+                        <h3 class="text-lg font-serif font-bold text-charcoal mt-0.5 group-hover:text-goldDark transition-colors">${item.title}</h3>
+                        <p class="text-xs text-gray-500 mt-1">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'filter-btn bg-white text-gray-700 hover:bg-gold/20 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-charcoal/10 transition-all';
+            });
+            btn.className = 'filter-btn bg-charcoal text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-all';
+            renderGallery(category);
+        }
+
+        function openLightbox(id) {
+            const item = galleryItems.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-frame').className = `frame-outer ${item.frameClass} p-3 rounded-sm max-w-md w-full`;
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-category').textContent = item.label;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-order-btn').onclick = () => {
+                orderWhatsApp(`Hi SS Frame! I saw "${item.title}" in your gallery and would like to order a similar frame.`);
+            };
+
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * =====================================================================
+         * QUICK WHATSAPP INQUIRY FORM
+         * =====================================================================
+         */
+        function submitInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const city = document.getElementById('inq-city').value.trim();
+            const size = document.getElementById('inq-size').value;
+            const message = document.getElementById('inq-message').value.trim();
+
+            const text = `Hi SS Frame! New Order Inquiry:\n\n` +
+                         `• Name: ${name}\n` +
+                         `• City (Tamil Nadu): ${city}\n` +
+                         `• Preferred Size: ${size}\n` +
+                         `• Message: ${message || 'I would like to send my photo and order this frame.'}`;
+            orderWhatsApp(text);
+        }
+
+        // Initialize Everything on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Populate Hero Self-Contained Artworks
+            document.getElementById('hero-art-1').innerHTML = `<img src="${sampleURIs.wedding}" alt="Wedding Frame" class="w-full h-full object-cover">`;
+            document.getElementById('hero-art-2').innerHTML = `<img src="${sampleURIs.family}" alt="Family Frame" class="w-full h-full object-cover">`;
+            document.getElementById('hero-art-3').innerHTML = `<img src="${sampleURIs.landscape}" alt="Landscape Frame" class="w-full h-full object-cover">`;
+
+            // Initialize Studio Preview Image
+            document.getElementById('preview-img').src = sampleURIs.wedding;
+
+            renderStudioSizeButtons();
+            renderCatalog();
+            renderGallery('all');
+            updateStudioUI();
+        });
+    </script>
+</body>
+</html>
